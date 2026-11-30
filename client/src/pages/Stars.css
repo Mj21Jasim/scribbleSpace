@@ -1,0 +1,45 @@
+.stars-page {
+    padding: 35px;
+    color: #f5f3ff;
+}
+
+.stars-page h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.stars-page > p {
+    color: #a5a1bd;
+    margin-bottom: 28px;
+}
+
+.stars-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.star-card {
+    padding: 22px;
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    border-radius: 16px;
+    background: rgba(30, 27, 55, 0.65);
+    transition: 0.3s ease;
+}
+
+.star-card:hover {
+    transform: translateY(-5px);
+    border-color: #a78bfa;
+    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.15);
+}
+
+.star-card h3 {
+    color: #c4b5fd;
+    margin-bottom: 12px;
+}
+
+.star-card p {
+    color: #aaa6c2;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
