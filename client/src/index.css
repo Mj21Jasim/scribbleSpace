@@ -3,24 +3,44 @@
 :root {
     font-family: 'Inter', sans-serif;
 
-    color: #e8ecff;
-    background: #070a1a;
+    color: #ffffff;
+    background: #17143b;
 
     font-synthesis: none;
     text-rendering: optimizeLegibility;
 
-    --bg: #070a1a;
-    --panel: rgba(20, 25, 58, 0.75);
-    --panel-hover: rgba(35, 40, 85, 0.85);
+    /* GLOBAL BACKGROUND */
+    --bg: #17143b;
 
-    --text: #e8ecff;
-    --muted: #9aa3cf;
+    /* GLASS PANELS */
+    --panel: rgba(255, 255, 255, 0.12);
+    --panel-hover: rgba(255, 255, 255, 0.19);
 
-    --accent: #7c6cff;
-    --accent-blue: #7cc4ff;
+    /* TEXT */
+    --text: #ffffff;
+    --muted: #d8d5f0;
+
+    /* ACCENTS */
+    --accent: #9270f8;
+    --accent-blue: #54c9f5;
     --accent-gold: #ffd479;
 
-    --border: rgba(140, 155, 255, 0.2);
+    /* BORDERS */
+    --border: rgba(255, 255, 255, 0.25);
+
+    /* ADDITIONAL THEME COLORS */
+    --aurora-purple: #b76de8;
+    --aurora-blue: #39bdeb;
+    --aurora-cyan: #54d6e8;
+    --aurora-pink: #e879f9;
+
+    /* GLASS EFFECT */
+    --glass-bg: rgba(255, 255, 255, 0.12);
+    --glass-border: rgba(255, 255, 255, 0.25);
+    --glass-blur: blur(18px);
+
+    /* SHADOWS */
+    --glass-shadow: 0 8px 32px rgba(15, 10, 50, 0.15);
 }
 
 * {
@@ -38,28 +58,37 @@ body {
     min-height: 100vh;
 
     color: var(--text);
-
     font-family: 'Inter', sans-serif;
 
     background:
         radial-gradient(
-            ellipse at 15% 0%,
-            #1d1553 0%,
-            transparent 55%
+            ellipse at 5% 5%,
+            rgba(183, 109, 232, 0.95) 0%,
+            transparent 45%
         ),
         radial-gradient(
-            ellipse at 95% 100%,
-            #0c2c4d 0%,
-            transparent 50%
+            ellipse at 95% 10%,
+            rgba(57, 189, 235, 0.9) 0%,
+            transparent 45%
         ),
-        var(--bg);
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(84, 214, 232, 0.35) 0%,
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #17143b 0%,
+            #34316f 50%,
+            #172d60 100%
+        );
 
     background-attachment: fixed;
 
     overflow-x: hidden;
 }
 
-/* Animated Star Background */
+/* SUBTLE AURORA ATMOSPHERE */
 
 body::before {
     content: "";
@@ -70,22 +99,24 @@ body::before {
     pointer-events: none;
     z-index: -1;
 
-    background-image:
-        radial-gradient(1px 1px at 20px 30px, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 120px 80px, #cfe0ff, transparent),
-        radial-gradient(1px 1px at 260px 150px, #fff, transparent),
-        radial-gradient(1px 1px at 340px 40px, #ffe9c2, transparent),
-        radial-gradient(1.5px 1.5px at 470px 210px, #fff, transparent),
-        radial-gradient(1px 1px at 80px 260px, #cfe0ff, transparent);
+    background:
+        radial-gradient(
+            circle at 30% 30%,
+            rgba(232, 121, 249, 0.12),
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at 75% 65%,
+            rgba(84, 214, 232, 0.12),
+            transparent 45%
+        );
 
-    background-size: 520px 300px;
-
-    animation: twinkle 6s ease-in-out infinite alternate;
+    animation: auroraGlow 12s ease-in-out infinite alternate;
 }
 
-@keyframes twinkle {
+@keyframes auroraGlow {
     from {
-        opacity: 0.35;
+        opacity: 0.5;
     }
 
     to {
@@ -93,11 +124,12 @@ body::before {
     }
 }
 
-/* Common Elements */
+/* COMMON ELEMENTS */
 
 button,
 input,
-textarea {
+textarea,
+select {
     font: inherit;
 }
 
@@ -111,25 +143,25 @@ a {
 }
 
 ::selection {
-    background: rgba(124, 108, 255, 0.4);
+    background: rgba(146, 112, 248, 0.55);
     color: white;
 }
 
-/* Scrollbar */
+/* SCROLLBAR */
 
 ::-webkit-scrollbar {
     width: 7px;
 }
 
 ::-webkit-scrollbar-track {
-    background: #070a1a;
+    background: rgba(23, 20, 59, 0.5);
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #51469c;
+    background: rgba(255, 255, 255, 0.3);
     border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #7c6cff;
+    background: var(--accent);
 }

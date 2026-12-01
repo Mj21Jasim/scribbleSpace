@@ -1,24 +1,79 @@
+/* =========================================
+   AUTH PAGES — AURORA GLASS THEME
+========================================= */
+
 .auth-page {
     min-height: calc(100vh - 70px);
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 35px 20px;
+
     background:
-        radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.13), transparent 35%),
-        radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.10), transparent 35%);
+        radial-gradient(
+            ellipse at 15% 20%,
+            rgba(139, 92, 246, 0.22),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 85% 80%,
+            rgba(56, 189, 248, 0.16),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 50% 50%,
+            rgba(192, 132, 252, 0.08),
+            transparent 55%
+        );
+
+    position: relative;
 }
+
+/* AUTH GLASS CARD */
 
 .auth-card {
     width: 100%;
     max-width: 440px;
     padding: 38px;
-    border: 1px solid rgba(167, 139, 250, 0.2);
-    border-radius: 18px;
-    background: rgba(13, 16, 39, 0.92);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 22px;
+
+    background: rgba(35, 29, 75, 0.62);
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    box-shadow:
+        0 25px 65px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+    position: relative;
+    overflow: hidden;
 }
+
+/* SUBTLE AURORA CARD HIGHLIGHT */
+
+.auth-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    width: 76%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #a78bfa,
+        #54c9f5,
+        transparent
+    );
+
+    opacity: 0.85;
+}
+
+/* BRAND */
 
 .auth-brand {
     text-align: center;
@@ -28,19 +83,24 @@
 
 .auth-brand svg {
     margin-bottom: 8px;
+    filter: drop-shadow(0 0 12px rgba(167, 139, 250, 0.6));
 }
 
 .auth-brand h1 {
     margin: 0;
     color: #ffffff;
     font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
 }
 
 .auth-brand p {
     margin: 8px 0 0;
-    color: #9298ba;
+    color: #c3bbdf;
     font-size: 13px;
 }
+
+/* HEADINGS */
 
 .auth-card h2 {
     margin: 0;
@@ -51,10 +111,12 @@
 
 .auth-subtitle {
     margin: 9px 0 28px;
-    color: #9298ba;
+    color: #c3bbdf;
     font-size: 14px;
     text-align: center;
 }
+
+/* FORM */
 
 .auth-card form {
     display: flex;
@@ -63,33 +125,47 @@
 }
 
 .auth-card label {
-    color: #d7d9ef;
+    color: #e4e0f7;
     font-size: 13px;
     font-weight: 500;
 }
+
+/* INPUT FIELDS */
 
 .auth-card input {
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
+
     padding: 13px 14px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 9px;
+
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 11px;
+
     outline: none;
-    background: rgba(255, 255, 255, 0.04);
+
+    background: rgba(255, 255, 255, 0.07);
     color: #ffffff;
+
     font-size: 14px;
-    transition: 0.2s ease;
+    transition: all 0.25s ease;
 }
 
 .auth-card input:focus {
     border-color: #a78bfa;
-    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.12);
+
+    background: rgba(255, 255, 255, 0.11);
+
+    box-shadow:
+        0 0 0 3px rgba(167, 139, 250, 0.15),
+        0 0 18px rgba(139, 92, 246, 0.12);
 }
 
 .auth-card input::placeholder {
-    color: #777d9f;
+    color: #aaa3c9;
 }
+
+/* PASSWORD FIELD */
 
 .auth-password-field {
     display: flex;
@@ -104,37 +180,62 @@
 .auth-password-field button {
     position: absolute;
     right: 12px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     padding: 5px;
     border: none;
+
     background: transparent;
-    color: #9298ba;
+    color: #c3bbdf;
+
     cursor: pointer;
+    transition: color 0.2s ease;
 }
 
 .auth-password-field button:hover {
     color: #ffffff;
 }
 
+/* SUBMIT BUTTON */
+
 .auth-submit {
     width: 100%;
     margin-top: 12px;
     padding: 13px;
-    border: none;
-    border-radius: 9px;
-    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 11px;
+
+    background: linear-gradient(
+        135deg,
+        #8b5cf6,
+        #6366f1,
+        #3b82f6
+    );
+
     color: #ffffff;
     font-size: 15px;
     font-weight: 600;
+
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: all 0.25s ease;
+
+    box-shadow: 0 5px 18px rgba(99, 102, 241, 0.2);
 }
 
 .auth-submit:hover:not(:disabled) {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.3);
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 25px rgba(139, 92, 246, 0.35),
+        0 0 18px rgba(84, 201, 245, 0.12);
+}
+
+.auth-submit:active:not(:disabled) {
+    transform: translateY(0);
 }
 
 .auth-submit:disabled {
@@ -142,18 +243,26 @@
     cursor: not-allowed;
 }
 
+/* ERROR MESSAGE */
+
 .auth-error {
     padding: 11px;
-    border: 1px solid rgba(248, 113, 113, 0.25);
-    border-radius: 8px;
-    background: rgba(248, 113, 113, 0.08);
+
+    border: 1px solid rgba(248, 113, 113, 0.3);
+    border-radius: 9px;
+
+    background: rgba(248, 113, 113, 0.1);
     color: #fca5a5;
+
     font-size: 13px;
 }
 
+/* ACCOUNT SWITCH */
+
 .auth-switch {
     margin: 24px 0 0;
-    color: #9298ba;
+
+    color: #c3bbdf;
     font-size: 13px;
     text-align: center;
 }
@@ -162,18 +271,30 @@
     color: #c4b5fd;
     font-weight: 600;
     text-decoration: none;
+    transition: color 0.2s ease;
 }
 
 .auth-switch a:hover {
-    color: #ffffff;
+    color: #54c9f5;
 }
 
+/* RESPONSIVE */
+
 @media (max-width: 480px) {
+    .auth-page {
+        padding: 25px 16px;
+    }
+
     .auth-card {
         padding: 27px 21px;
+        border-radius: 18px;
     }
 
     .auth-brand h1 {
         font-size: 24px;
+    }
+
+    .auth-card h2 {
+        font-size: 22px;
     }
 }

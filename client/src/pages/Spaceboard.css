@@ -579,3 +579,373 @@
     right: 0;
     top: calc(100% + 10px);
 }
+
+/* =========================================
+   SPACEBOARD — AURORA GLASS OVERRIDES
+   Canvas remains pure black.
+========================================= */
+
+/* Glass panel variables */
+
+:root {
+    --sb-panel: rgba(35, 29, 75, 0.78);
+    --sb-panel-border: rgba(255, 255, 255, 0.22);
+    --sb-text: #ffffff;
+    --sb-muted: #c3bbdf;
+    --sb-purple: #a78bfa;
+    --sb-purple-soft: rgba(167, 139, 250, 0.22);
+}
+
+/* Preserve the completely black canvas */
+
+.spaceboard-page,
+.spaceboard-canvas,
+.spaceboard-canvas-content {
+    background: #000000 !important;
+    background-image: none !important;
+}
+
+/* Shared glass appearance */
+
+.sb-topbar,
+.sb-tool-dock,
+.sb-layers-toggle,
+.sb-bottom-stylebar,
+.sb-bottom-actions,
+.sb-zoombar,
+.spaceboard-layers-panel,
+.spaceboard-minimap,
+.sb-more-menu {
+    background: rgba(35, 29, 75, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Top toolbar */
+
+.sb-topbar {
+    color: #ffffff;
+    border-radius: 15px;
+}
+
+.sb-board-title select {
+    color: #ffffff;
+}
+
+.sb-board-title select option {
+    color: #ffffff;
+    background: #241d4b;
+}
+
+/* Save button */
+
+.spaceboard-save-button {
+    background: linear-gradient(110deg, #9270f8, #547fe8, #48b9df);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 4px 15px rgba(146, 112, 248, 0.2);
+}
+
+.spaceboard-save-button:hover {
+    background: linear-gradient(110deg, #a184ff, #648df5, #58c8eb);
+    box-shadow: 0 5px 20px rgba(146, 112, 248, 0.35);
+}
+
+/* More options */
+
+.sb-more-button {
+    color: #d8d0f5;
+}
+
+.sb-more-button:hover {
+    color: #ffffff;
+    background: rgba(167, 139, 250, 0.2);
+}
+
+.sb-more-menu {
+    background: rgba(32, 26, 69, 0.96);
+    border-color: rgba(255, 255, 255, 0.22);
+}
+
+.sb-more-menu button,
+.sb-more-menu label {
+    color: #e4defb;
+}
+
+.sb-more-menu button:hover {
+    color: #ffffff;
+    background: rgba(167, 139, 250, 0.22);
+}
+
+.sb-more-menu input,
+.sb-more-menu select {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.sb-more-menu input:focus,
+.sb-more-menu select:focus {
+    border-color: #a78bfa;
+}
+
+.sb-more-menu .sb-delete-board {
+    color: #ff929f;
+}
+
+/* Left tool dock */
+
+.sb-tool-dock {
+    border-radius: 15px;
+}
+
+.sb-tool-dock button {
+    color: #d0c8eb;
+    border-radius: 10px;
+}
+
+.sb-tool-dock button:hover {
+    color: #ffffff;
+    background: rgba(167, 139, 250, 0.18);
+}
+
+.sb-tool-dock button.active {
+    color: #ffffff;
+    background: linear-gradient(
+        135deg,
+        rgba(146, 112, 248, 0.42),
+        rgba(84, 201, 245, 0.2)
+    );
+    border-color: rgba(190, 170, 255, 0.65);
+    box-shadow: 0 0 15px rgba(146, 112, 248, 0.2);
+}
+
+.sb-dock-divider {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Layers toggle */
+
+.sb-layers-toggle {
+    color: #e5ddff;
+    border-radius: 11px;
+}
+
+.sb-layers-toggle:hover,
+.sb-layers-toggle.active {
+    color: #ffffff;
+    background: rgba(146, 112, 248, 0.25);
+    border-color: rgba(190, 170, 255, 0.55);
+}
+
+/* Bottom style controls */
+
+.sb-bottom-stylebar {
+    color: #ffffff;
+    border-radius: 15px;
+}
+
+.sb-color-control,
+.sb-size-control,
+.sb-opacity-control,
+.sb-compact-control,
+.spaceboard-control {
+    color: #ded8f5;
+}
+
+.sb-compact-control select,
+.sb-text-size {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.sb-compact-control option {
+    background: #241d4b;
+}
+
+.sb-bottom-stylebar input[type="color"] {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.sb-bottom-stylebar .spaceboard-icon-button {
+    color: #ded8f5;
+}
+
+.sb-bottom-stylebar .spaceboard-icon-button:hover:not(:disabled),
+.sb-bottom-stylebar .spaceboard-icon-button.active {
+    color: #ffffff;
+    background: rgba(146, 112, 248, 0.25);
+    border-color: rgba(190, 170, 255, 0.5);
+}
+
+/* Undo, redo and bottom actions */
+
+.sb-bottom-actions button,
+.sb-zoombar button {
+    color: #ded8f5;
+}
+
+.sb-bottom-actions button:hover:not(:disabled),
+.sb-zoombar button:hover {
+    color: #ffffff;
+    background: rgba(146, 112, 248, 0.22);
+}
+
+.sb-bottom-separator {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.sb-zoombar span {
+    color: #ffffff;
+}
+
+/* Layers panel */
+
+.spaceboard-layers-panel {
+    background: rgba(32, 26, 69, 0.96);
+    border-radius: 14px;
+}
+
+.layers-panel-heading {
+    color: #ffffff;
+}
+
+.layers-panel-heading button,
+.layer-row button {
+    color: #c7bee5;
+}
+
+.layers-panel-heading button:hover,
+.layer-row button:hover:not(:disabled) {
+    color: #ffffff;
+    background: rgba(167, 139, 250, 0.2);
+}
+
+.layer-row.active {
+    background: rgba(146, 112, 248, 0.22);
+    border-color: rgba(190, 170, 255, 0.45);
+}
+
+/* Minimap */
+
+.spaceboard-minimap {
+    background: rgba(35, 29, 75, 0.85);
+    border-radius: 11px;
+}
+
+.spaceboard-minimap > span {
+    color: #c0b5e5;
+}
+
+.sb-minimap-hide {
+    color: #ffffff;
+    background: rgba(146, 112, 248, 0.3);
+}
+
+/* Presentation exit */
+
+.spaceboard-presentation-exit {
+    background: linear-gradient(110deg, #9270f8, #547fe8);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 5px 18px rgba(146, 112, 248, 0.25);
+}
+
+.spaceboard-presentation-exit:hover {
+    background: linear-gradient(110deg, #a184ff, #648df5);
+}
+
+/* Preserve existing menu positioning and stacking */
+
+.sb-topbar {
+    z-index: 70 !important;
+}
+
+.sb-more-menu {
+    z-index: 100 !important;
+}
+
+.sb-tool-dock {
+    z-index: 35 !important;
+}
+
+/* =========================================
+   SPACEBOARD — MIDNIGHT AURORA BACKGROUND
+========================================= */
+
+.spaceboard-page {
+    background:
+        radial-gradient(
+            ellipse at 15% 15%,
+            rgba(105, 75, 190, 0.22),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 85% 80%,
+            rgba(45, 105, 190, 0.17),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 55% 45%,
+            rgba(75, 55, 135, 0.13),
+            transparent 55%
+        ),
+        #111027 !important;
+}
+
+/* Actual board background */
+
+.spaceboard-canvas {
+    background: transparent !important;
+}
+
+/* Drawing area */
+
+.spaceboard-canvas-content {
+    background:
+        radial-gradient(
+            ellipse at 12% 12%,
+            rgba(105, 75, 190, 0.18),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 88% 85%,
+            rgba(45, 105, 190, 0.14),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 50% 50%,
+            rgba(75, 55, 135, 0.09),
+            transparent 60%
+        ),
+        #111027 !important;
+
+    background-image:
+        radial-gradient(
+            ellipse at 12% 12%,
+            rgba(105, 75, 190, 0.18),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 88% 85%,
+            rgba(45, 105, 190, 0.14),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 50% 50%,
+            rgba(75, 55, 135, 0.09),
+            transparent 60%
+        ) !important;
+}
+
+/* Keep the drawing layer transparent */
+
+.spaceboard-drawing-canvas {
+    background: transparent !important;
+}

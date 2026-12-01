@@ -1,9 +1,11 @@
-/* NEBULAE PAGE */
+/* =========================================
+   NEBULAE PAGE — AURORA GLASS
+========================================= */
 
 .nebulae-page {
-    min-height: 100vh;
-    padding: 40px;
-    color: #f4f1ff;
+    min-height: calc(100vh - 76px);
+    padding: 40px 5%;
+    color: var(--text);
 }
 
 /* HEADER */
@@ -20,22 +22,33 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    color: #a78bfa;
+    color: #d8b4fe;
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 1.8px;
     margin-bottom: 12px;
 }
 
 .nebulae-header h1 {
     font-size: 34px;
-    font-weight: 700;
+    font-weight: 800;
     margin: 0;
     letter-spacing: -1px;
+
+    background: linear-gradient(
+        100deg,
+        #ffffff,
+        #d8b4fe,
+        #67e8f9
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .nebulae-header p {
-    color: #a5a0bd;
+    color: var(--muted);
     font-size: 14px;
     margin-top: 12px;
 }
@@ -47,25 +60,34 @@
     align-items: center;
     justify-content: center;
     gap: 9px;
-    padding: 12px 18px;
-    border: 1px solid rgba(167, 139, 250, 0.35);
-    border-radius: 12px;
+    padding: 12px 19px;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 13px;
+
     background: linear-gradient(
-        135deg,
-        rgba(139, 92, 246, 0.25),
-        rgba(103, 232, 249, 0.1)
+        120deg,
+        rgba(167, 139, 250, 0.35),
+        rgba(96, 165, 250, 0.22),
+        rgba(103, 232, 249, 0.18)
     );
-    color: #e9ddff;
+
+    color: #ffffff;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
-    transition: 0.25s ease;
+
+    backdrop-filter: blur(15px);
+    transition: all 0.3s ease;
 }
 
 .nebula-create-button:hover {
-    transform: translateY(-2px);
-    border-color: #a78bfa;
-    box-shadow: 0 0 25px rgba(139, 92, 246, 0.18);
+    transform: translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.5);
+
+    box-shadow:
+        0 8px 25px rgba(139, 92, 246, 0.22),
+        0 0 20px rgba(103, 232, 249, 0.1);
 }
 
 /* STATUS */
@@ -82,17 +104,26 @@
     margin-bottom: 20px;
 }
 
-/* CREATE FORM */
+/* =========================================
+   CREATE FORM
+========================================= */
 
 .nebula-form-card {
     max-width: 550px;
-    padding: 25px;
+    padding: 26px;
     margin-bottom: 35px;
-    border: 1px solid rgba(167, 139, 250, 0.2);
-    border-radius: 20px;
-    background: rgba(20, 18, 43, 0.75);
-    backdrop-filter: blur(20px);
-    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 21px;
+
+    background: rgba(255, 255, 255, 0.10);
+
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+
+    box-shadow:
+        0 15px 45px rgba(12, 10, 45, 0.2),
+        inset 0 1px rgba(255, 255, 255, 0.08);
 }
 
 .nebula-form-heading {
@@ -104,24 +135,30 @@
 
 .nebula-form-heading h2 {
     font-size: 20px;
+    font-weight: 700;
     margin: 0;
+    color: #ffffff;
 }
 
 .nebula-close-button {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 7px;
-    border: none;
-    border-radius: 8px;
+    padding: 8px;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
     background: transparent;
-    color: #a5a0bd;
+    color: #d8d5f0;
     cursor: pointer;
+    transition: 0.2s ease;
 }
 
 .nebula-close-button:hover {
     color: #ffffff;
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.15);
 }
 
 .nebula-form-card form {
@@ -130,8 +167,9 @@
 }
 
 .nebula-form-card label {
-    color: #c5bfdc;
+    color: #e4ddff;
     font-size: 12px;
+    font-weight: 600;
     margin-bottom: 9px;
 }
 
@@ -141,20 +179,26 @@
     box-sizing: border-box;
     padding: 13px 14px;
     margin-bottom: 20px;
-    border: 1px solid rgba(167, 139, 250, 0.15);
-    border-radius: 10px;
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 11px;
+
     outline: none;
-    background: rgba(8, 8, 25, 0.65);
-    color: #f4f1ff;
+    background: rgba(20, 18, 65, 0.45);
+    color: #ffffff;
+
     font-family: inherit;
     font-size: 13px;
-    transition: 0.2s ease;
+    transition: all 0.25s ease;
 }
 
 .nebula-form-card input[type="text"]:focus,
 .nebula-form-card textarea:focus {
-    border-color: #a78bfa;
-    box-shadow: 0 0 15px rgba(139, 92, 246, 0.1);
+    border-color: #c4b5fd;
+
+    box-shadow:
+        0 0 0 3px rgba(167, 139, 250, 0.12),
+        0 0 18px rgba(139, 92, 246, 0.12);
 }
 
 .nebula-form-card textarea {
@@ -164,7 +208,7 @@
 
 .nebula-form-card input::placeholder,
 .nebula-form-card textarea::placeholder {
-    color: #77718f;
+    color: rgba(220, 215, 245, 0.45);
 }
 
 /* COLOR PICKER */
@@ -177,17 +221,19 @@
 }
 
 .nebula-color-row input[type="color"] {
-    width: 40px;
-    height: 35px;
+    width: 42px;
+    height: 36px;
     padding: 3px;
-    border: 1px solid rgba(167, 139, 250, 0.2);
-    border-radius: 8px;
-    background: rgba(8, 8, 25, 0.65);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 9px;
+
+    background: rgba(255, 255, 255, 0.1);
     cursor: pointer;
 }
 
 .nebula-color-row span {
-    color: #a5a0bd;
+    color: #d8d5f0;
     font-size: 12px;
 }
 
@@ -199,53 +245,63 @@
     justify-content: center;
     gap: 8px;
     padding: 13px;
-    border: none;
-    border-radius: 10px;
+
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 11px;
+
     background: linear-gradient(
-        135deg,
-        #8b5cf6,
-        #6366f1
+        110deg,
+        #9270f8,
+        #6366f1,
+        #38bdf8
     );
+
     color: white;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
-    transition: 0.25s ease;
+    transition: all 0.25s ease;
 }
 
 .nebula-submit-button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.25);
+
+    box-shadow:
+        0 8px 25px rgba(139, 92, 246, 0.3),
+        0 0 18px rgba(56, 189, 248, 0.12);
 }
 
-/* NEBULA GRID */
+/* =========================================
+   LEGACY NEBULA GRID / CARDS
+========================================= */
 
 .nebula-grid {
     display: grid;
-    grid-template-columns: repeat(
-        auto-fill,
-        minmax(230px, 1fr)
-    );
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
     gap: 22px;
 }
-
-/* NEBULA CARD */
 
 .nebula-card {
     position: relative;
     overflow: hidden;
     padding: 23px;
     min-height: 190px;
-    border: 1px solid rgba(167, 139, 250, 0.15);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 20px;
-    background: rgba(20, 18, 43, 0.65);
+
+    background: rgba(255, 255, 255, 0.09);
+
     backdrop-filter: blur(18px);
-    transition: 0.3s ease;
+    -webkit-backdrop-filter: blur(18px);
+
+    transition: all 0.3s ease;
 }
 
 .nebula-card:hover {
     transform: translateY(-5px);
-    border-color: rgba(167, 139, 250, 0.4);
+    border-color: rgba(196, 181, 253, 0.55);
+
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
 }
 
@@ -256,7 +312,7 @@
     width: 150px;
     height: 150px;
     border-radius: 50%;
-    opacity: 0.12;
+    opacity: 0.18;
     filter: blur(55px);
     pointer-events: none;
 }
@@ -286,28 +342,28 @@
     border: none;
     border-radius: 8px;
     background: transparent;
-    color: #85809d;
+    color: #d8d5f0;
     cursor: pointer;
     transition: 0.2s ease;
 }
 
 .nebula-delete-button:hover {
-    color: #ff6b81;
+    color: #ff8297;
     background: rgba(255, 80, 110, 0.12);
 }
 
 .nebula-card h3 {
     position: relative;
     font-size: 17px;
-    font-weight: 600;
+    font-weight: 700;
     margin: 0 0 10px;
-    color: #f4f1ff;
+    color: #ffffff;
 }
 
 .nebula-card > p {
     position: relative;
     min-height: 38px;
-    color: #a5a0bd;
+    color: var(--muted);
     font-size: 12px;
     line-height: 1.7;
     margin: 0;
@@ -319,8 +375,8 @@
     gap: 8px;
     margin-top: 22px;
     padding-top: 15px;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-    color: #85809d;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--muted);
     font-size: 11px;
 }
 
@@ -340,7 +396,7 @@
     justify-content: center;
     min-height: 350px;
     text-align: center;
-    color: #a5a0bd;
+    color: var(--muted);
 }
 
 .nebula-empty-icon {
@@ -350,15 +406,18 @@
     width: 75px;
     height: 75px;
     margin-bottom: 22px;
-    border: 1px solid rgba(167, 139, 250, 0.2);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 24px;
-    background: rgba(139, 92, 246, 0.1);
-    color: #a78bfa;
-    box-shadow: 0 0 35px rgba(139, 92, 246, 0.08);
+
+    background: rgba(167, 139, 250, 0.15);
+    color: #d8b4fe;
+
+    box-shadow: 0 0 35px rgba(139, 92, 246, 0.12);
 }
 
 .nebula-empty-state h2 {
-    color: #f4f1ff;
+    color: #ffffff;
     font-size: 20px;
     margin: 0 0 10px;
 }
@@ -368,38 +427,25 @@
     margin-bottom: 25px;
 }
 
-/* RESPONSIVE */
-
-@media (max-width: 768px) {
-
-    .nebulae-page {
-        padding: 25px 18px;
-    }
-
-    .nebulae-header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .nebulae-header h1 {
-        font-size: 28px;
-    }
-
-    .nebula-grid {
-        grid-template-columns: 1fr;
-    }
-
-}
-
-/* FOLDER EXPLORER */
+/* =========================================
+   FOLDER EXPLORER
+========================================= */
 
 .nebula-explorer {
     margin-top: 32px;
-    padding: 24px;
-    border: 1px solid rgba(167, 139, 250, 0.18);
-    border-radius: 18px;
-    background: rgba(15, 12, 35, 0.65);
-    backdrop-filter: blur(14px);
+    padding: 25px;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 21px;
+
+    background: rgba(255, 255, 255, 0.09);
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    box-shadow:
+        0 12px 40px rgba(12, 10, 45, 0.12),
+        inset 0 1px rgba(255, 255, 255, 0.06);
 }
 
 .nebula-explorer-heading,
@@ -408,53 +454,72 @@
     align-items: center;
     gap: 12px;
     margin-bottom: 20px;
-    color: #c4b5fd;
+    color: #d8b4fe;
 }
 
 .nebula-explorer-heading h2,
 .nebula-unfiled-heading h3 {
     margin: 0;
-    color: #e8e4ff;
+    color: #ffffff;
     font-size: 17px;
+    font-weight: 700;
 }
 
 .nebula-explorer-heading span,
 .nebula-unfiled-heading span {
     margin-left: auto;
-    color: #a5a0c8;
-    font-size: 13px;
+    padding: 5px 11px;
+
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.08);
+    color: #d8d5f0;
+    font-size: 12px;
 }
+
+/* FOLDER TREE */
 
 .nebula-folder-tree {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
 }
 
 .nebula-folder-row {
     display: flex;
     align-items: center;
     gap: 10px;
-    min-height: 48px;
+    min-height: 49px;
     padding-right: 12px;
-    border-radius: 10px;
-    transition: background 0.2s ease;
+
+    border: 1px solid transparent;
+    border-radius: 11px;
+
+    transition: all 0.2s ease;
 }
 
 .nebula-folder-row:hover {
-    background: rgba(167, 139, 250, 0.08);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.1);
 }
 
 .nebula-folder-toggle {
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
+
     width: 24px;
     height: 24px;
+
     border: none;
+    border-radius: 6px;
+
     background: transparent;
-    color: #9189b8;
+    color: #c4b5fd;
     cursor: pointer;
+
     transition: transform 0.2s ease;
 }
 
@@ -466,40 +531,58 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
+    flex-shrink: 0;
+
+    width: 35px;
+    height: 35px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
 }
 
 .nebula-folder-name {
     flex: 1;
     min-width: 0;
+
     border: none;
     background: transparent;
-    color: #e8e4ff;
+
+    color: #ffffff;
     text-align: left;
     font-size: 14px;
+    font-weight: 600;
+
     cursor: pointer;
+    overflow-wrap: anywhere;
 }
 
 .nebula-folder-count {
-    color: #9189b8;
+    color: #d8d5f0;
     font-size: 12px;
+    min-width: 18px;
+    text-align: center;
 }
+
+/* FOLDER ACTION BUTTONS */
 
 .nebula-folder-action {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 30px;
-    height: 30px;
+    flex-shrink: 0;
+
+    width: 31px;
+    height: 31px;
+
     border: 1px solid transparent;
-    border-radius: 8px;
+    border-radius: 9px;
+
     background: transparent;
-    color: #a5a0c8;
+    color: #d8d5f0;
+
     cursor: pointer;
-    opacity: 0.65;
-    transition: 0.2s ease;
+    opacity: 0.7;
+    transition: all 0.2s ease;
 }
 
 .nebula-folder-row:hover .nebula-folder-action {
@@ -507,43 +590,82 @@
 }
 
 .nebula-folder-action:hover {
-    border-color: rgba(167, 139, 250, 0.3);
-    background: rgba(167, 139, 250, 0.12);
-    color: #c4b5fd;
+    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(167, 139, 250, 0.2);
+    color: #ffffff;
 }
 
 .nebula-folder-action.delete:hover {
     border-color: rgba(248, 113, 113, 0.3);
-    background: rgba(248, 113, 113, 0.1);
+    background: rgba(248, 113, 113, 0.13);
     color: #fca5a5;
 }
+
+/* FOLDER MOVE DROPDOWN */
+
+.nebula-folder-move-select {
+    max-width: 115px;
+    min-width: 75px;
+    padding: 7px 9px;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+
+    background: #28245b;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    outline: none;
+}
+
+.nebula-folder-move-select:focus {
+    border-color: #c4b5fd;
+    box-shadow: 0 0 10px rgba(167, 139, 250, 0.2);
+}
+
+.nebula-folder-move-select option,
+.nebula-star-row select option {
+    background: #28245b;
+    color: #ffffff;
+}
+
+/* CHILD FOLDERS */
 
 .nebula-folder-children {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 4px;
 }
+
+/* STAR ROWS */
 
 .nebula-star-row {
     display: flex;
     align-items: center;
     gap: 10px;
-    min-height: 42px;
+    min-height: 43px;
     padding-right: 12px;
-    color: #a5a0c8;
-    border-radius: 8px;
+
+    color: #d8d5f0;
+    border-radius: 9px;
+
+    transition: background 0.2s ease;
 }
 
 .nebula-star-row:hover {
-    background: rgba(167, 139, 250, 0.06);
-    color: #c4b5fd;
+    background: rgba(103, 232, 249, 0.07);
+    color: #ffffff;
 }
 
 .nebula-star-title {
     flex: 1;
     min-width: 0;
+
     overflow: hidden;
-    color: #d6d1f0;
+
+    color: #e4e0fa;
     font-size: 13px;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -551,44 +673,59 @@
 
 .nebula-star-row select {
     max-width: 150px;
-    padding: 6px 8px;
-    border: 1px solid rgba(167, 139, 250, 0.2);
-    border-radius: 7px;
-    background: #17132e;
-    color: #c4b5fd;
+    padding: 7px 9px;
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+
+    background: #28245b;
+    color: #ffffff;
+
+    font-family: inherit;
     font-size: 11px;
     outline: none;
+    cursor: pointer;
+}
+
+.nebula-star-row select:focus {
+    border-color: #c4b5fd;
 }
 
 .nebula-folder-empty {
     margin: 10px 0;
-    color: #77718f;
+    color: rgba(220, 215, 245, 0.55);
     font-size: 12px;
 }
+
+/* EMPTY EXPLORER */
 
 .nebula-explorer-empty {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 12px;
-    padding: 35px 15px;
-    color: #a5a0c8;
+    padding: 40px 15px;
+
+    color: #d8b4fe;
     text-align: center;
 }
 
 .nebula-explorer-empty p {
     margin: 0;
+    color: var(--muted);
     font-size: 13px;
 }
 
+/* UNFILED STARS */
+
 .nebula-unfiled-section {
-    margin-top: 28px;
-    padding-top: 22px;
-    border-top: 1px solid rgba(167, 139, 250, 0.15);
+    margin-top: 30px;
+    padding-top: 23px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .nebula-unfiled-heading {
-    margin-bottom: 12px;
+    margin-bottom: 14px;
 }
 
 .nebula-star-row.unfiled {
@@ -597,52 +734,84 @@
 
 .nebula-form-parent {
     margin: 0 0 16px;
-    color: #c4b5fd;
+    color: #d8b4fe;
     font-size: 13px;
 }
 
-/* RESPONSIVE */
+/* =========================================
+   RESPONSIVE
+========================================= */
 
-@media (max-width: 600px) {
-    .nebula-explorer {
-        padding: 14px;
+@media (max-width: 768px) {
+    .nebulae-page {
+        padding: 28px 18px;
     }
 
+    .nebulae-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .nebulae-header h1 {
+        font-size: 29px;
+    }
+
+    .nebula-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nebula-explorer {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 600px) {
     .nebula-folder-row {
-        gap: 6px;
+        gap: 5px;
+        padding-right: 5px;
     }
 
     .nebula-folder-action {
-        width: 26px;
-        height: 26px;
+        width: 27px;
+        height: 27px;
+    }
+
+    .nebula-folder-move-select {
+        max-width: 78px;
+        min-width: 65px;
+        padding: 6px 4px;
     }
 
     .nebula-star-row select {
-        max-width: 110px;
+        max-width: 105px;
+        padding: 6px;
+    }
+
+    .nebula-star-row {
+        gap: 7px;
+    }
+
+    .nebula-form-card {
+        padding: 20px;
     }
 }
 
-/* MOVE FOLDER DROPDOWN */
+@media (max-width: 400px) {
+    .nebula-explorer {
+        padding: 12px;
+    }
 
-.nebula-folder-move-select {
-    max-width: 115px;
-    padding: 6px 8px;
-    border: 1px solid rgba(167, 139, 250, 0.2);
-    border-radius: 7px;
-    background: #17132e;
-    color: #c4b5fd;
-    font-size: 11px;
-    cursor: pointer;
-    outline: none;
-}
+    .nebula-folder-row {
+        gap: 3px;
+    }
 
-.nebula-folder-move-select:focus {
-    border-color: #a78bfa;
-    box-shadow: 0 0 8px rgba(167, 139, 250, 0.15);
-}
+    .nebula-folder-count {
+        display: none;
+    }
 
-@media (max-width: 600px) {
     .nebula-folder-move-select {
-        max-width: 85px;
+        max-width: 68px;
+        min-width: 58px;
+        font-size: 10px;
     }
 }
