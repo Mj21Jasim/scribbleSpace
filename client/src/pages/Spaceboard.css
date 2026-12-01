@@ -550,3 +550,32 @@
     top: 0;
     z-index: 1000;
 }
+
+/* =====================================
+   BOARD OPTIONS MENU FIX
+===================================== */
+
+.sb-topbar {
+    z-index: 70 !important;
+}
+
+.sb-tool-dock {
+    z-index: 35 !important;
+}
+
+.sb-more-menu {
+    position: absolute;
+    z-index: 100 !important;
+
+    width: 245px;
+    max-width: calc(100vw - 110px);
+
+    max-height: calc(100vh - 330px);
+
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    right: 0;
+    top: calc(100% + 10px);
+}
